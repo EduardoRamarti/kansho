@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from kansho.api.v1.auth.router import router as auth_router
+from kansho.api.v1.genres.router import router as genres_router
 from kansho.api.v1.movies.router import router as movie_router
 from kansho.api.v1.uploads.router import router as upload_router
 from src.kansho.core.db import Base, engine
@@ -22,6 +23,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(movie_router) # Includes the  movie router 
     app.include_router(upload_router)
+    app.include_router(genres_router)
 
     @app.get("/")
     def root():
